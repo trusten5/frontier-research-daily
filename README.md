@@ -33,7 +33,8 @@ No framework and no build step. Open `index.html`, or serve the folder with
 - The video is self-hosted rather than on YouTube. The original recording was
   136 MB, over the 100 MB per-file limit on GitHub Pages, so it was scaled to
   1512px wide and encoded at CRF 26 with the audio track dropped — the
-  recording is silent.
+  recording is silent. The reader's email address, which the app shows in
+  its masthead, is pixelated in the top-right corner throughout.
 - Everything the page claims about the app describes what is actually built
   and running, not what the spec says next. Where the two differ, the page
   says so.
