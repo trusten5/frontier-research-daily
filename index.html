@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontier Research, Daily — a daily feed of new research papers</title>
+<meta name="description" content="A daily feed of new arXiv papers, chosen for you and explained in plain language, with the paper on one side and a chat about it on the other. An E190BO final project by Trusten Lehmann-Karp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <h1 class="nameplate">Frontier Research, Daily</h1>
+  <p class="standfirst">E190BO final project · Trusten Lehmann-Karp</p>
+</header>
+
+<main>
+
+  <!-- 1. headline, pitch, and the way in ---------------------------------->
+  <section class="hero">
+    <h2>Three new papers a day</h2>
+    <p class="pitch">A daily feed of new research, explained in plain language,
+      with the paper on one side and somewhere to ask about it on the other.</p>
+    <p><a class="button" href="https://research-aggregator-production.up.railway.app/">Open the live app</a></p>
+    <p class="note">It needs an account, because your interests and your picks
+      belong to one. Signing up takes an email and a password.</p>
+  </section>
+
+  <!-- 2. the demo --------------------------------------------------------->
+  <section class="demo railed">
+    <h2>A walk through it</h2>
+    <p>Two and a half minutes, recorded on 1 December 2026, showing setup, the
+      feed, and asking a paper a question.</p>
+    <video controls preload="none" poster="images/demo-poster.jpg"
+           width="1512" height="849">
+      <source src="video/demo.mp4" type="video/mp4">
+      Your browser cannot play this video.
+      <a href="video/demo.mp4">Download the recording</a> instead.
+    </video>
+  </section>
+
+  <!-- 3. the problem and who has it ---------------------------------------->
+  <section class="railed">
+    <h2>The problem, and who has it</h2>
+    <p>I started this to fight my own doom-scrolling. Most of what I knew about
+      new research came from social media and newsletters — which is to say,
+      from people summarising papers they may not have read, in a feed built to
+      hold attention rather than to inform.</p>
+
+    <blockquote>
+      <p>To me this was more of a side thing to combat doom scrolling and
+        getting bad info online.</p>
+      <cite>— my process log, 18 November 2026</cite>
+    </blockquote>
+
+    <p>The people with this problem are curious college students who keep up
+      with science through those feeds, and only read a real paper when a class
+      assigns one. The gap is between <em>hearing about</em> research and
+      actually reading it: a paper is free and one click away, and almost
+      nobody opens it, because the abstract is written for people already in
+      the field.</p>
+
+    <p>The design review widened that. What surprised me was how many people
+      wanted this for staying genuinely informed rather than for fighting a
+      scroll habit — including professors, who are in exactly the same position
+      the moment a paper is one field over from their own. The audience is
+      anyone who wants to keep up with research and doesn't have time to read
+      everything in it.</p>
+  </section>
+
+  <!-- 4. how it works ------------------------------------------------------>
+  <section class="railed">
+    <h2>How it works</h2>
+
+    <h3>You say what you follow, in your own words</h3>
+    <p>No category picker. You write a sentence or two — a method, a problem, a
+      field — and the model turns it into a profile: a few arXiv categories to
+      fetch, and a restatement of your interests you can correct. Every arXiv
+      category is reachable, and a category the model names is checked against
+      a hand-transcribed list before anything is fetched, so it can never
+      invent an id the app then goes and queries.</p>
+    <figure>
+      <img src="images/app-profile.jpg" width="1512" height="805" loading="lazy"
+           alt="The setup screen, headed 'Here is what I understood'. Under 'What you work on' it reads: robot learning from demonstrations and motion planning in clutter, with interest in how automation affects labor markets and wages. Under 'Also following' are four bullets, including few-shot learning for manipulation and imitation learning and behavioral cloning.">
+      <figcaption>What the model understood from one typed sentence about robot
+        learning and the economics of automation. You can edit any of it.</figcaption>
+    </figure>
+
+    <h3>Three papers a day, and a line saying why</h3>
+    <p>The feed is a ruled list, not a deck of cards. Each row carries the
+      paper's category, its authors, two lines of plain-language summary, and
+      one line on why that paper was picked for you. Both pieces of
+      machine-written text sit under a single quiet marker, which is the only
+      uppercase element in the app. Papers come from the last week's
+      submissions rather than strictly today's, so a narrow interest in a quiet
+      field isn't an empty feed most mornings.</p>
+    <figure>
+      <img src="images/app-feed.jpg" width="1512" height="805" loading="lazy"
+           alt="The feed at desktop width. Two ruled rows, each with the category 'Robotics' and the authors in a left rail, then a serif paper title, two lines of plain-language summary, an 'AI summary' marker with a one-line reason beside it, and Save, Useful and Not-for-me controls.">
+      <figcaption>The day's picks. The whole row opens the paper, and the title
+        is still a real link, so the keyboard and open-in-new-tab keep
+        working.</figcaption>
+    </figure>
+
+    <h3>The paper on one side, a chat on the other</h3>
+    <p>Summaries and answers run on the full paper text, not the abstract: the
+      app fetches the PDF once, extracts the text, and stores it. The chat
+      answers only from that text. Ask something the paper doesn't cover and it
+      says so instead of guessing, and offers other papers on the shelf whose
+      title or abstract mentions what you asked about — worded as somewhere
+      else to look, never as an answer. A quote is checked against the stored
+      text before it reaches the page, and loses its quotation marks if the
+      paper doesn't actually say it.</p>
+    <figure>
+      <img src="images/app-paper-chat.jpg" width="1512" height="805" loading="lazy"
+           alt="A paper's own page at desktop width, split into two panes. On the left, the title 'PDM: Improved Adversarial Imitation Learning for Legged Robots via Parallel-Policy Distribution Matching', its authors and date, Save and thumbs controls, and a plain-language AI summary. On the right, a chat pane headed 'Ask about this paper' with an answer describing the two policies the researchers trained.">
+      <figcaption>The divider between the two panes is draggable, and the chat
+        shuts altogether — both remembered, because how much room the chat
+        deserves depends on whether you're reading the paper or working through
+        it.</figcaption>
+    </figure>
+
+    <h3>What it does not claim</h3>
+    <p>Two things are deliberately honest about their own limits. Search runs
+      over the papers the app already holds, not over arXiv: every word has to
+      match a stored title or abstract, and results are ordered by date, so
+      nothing is ever scored against anything else. And the star and the thumbs
+      are recorded but not read — the picking doesn't look at them and the feed
+      doesn't change because of them, so nothing in the interface suggests
+      otherwise. They're stored so there's a history to learn from before
+      picking tries to use one.</p>
+  </section>
+
+  <!-- 5. how it got here ---------------------------------------------------->
+  <section class="railed">
+    <h2>How it got here</h2>
+
+    <h3>A wireframe, before any code</h3>
+    <p>I drew the app and showed it to my two roommates and my dad to see what
+      they'd do with it. The feed was asking for too much up front and giving
+      too much to read: topic picking didn't belong in a daily feed, and the
+      cards were too dense to scan. They also wanted search, which I hadn't
+      planned at all. Three changes came out of it before a single line was
+      written — picking moved into a first-time setup, the card shrank to a
+      title and two lines with the abstract one tap away, and search went on
+      the list.</p>
+
+    <h3>My suitemates called it vibe coded</h3>
+    <p>I built the first front end to match my pitch deck — cream background,
+      one yellow accent, a geometric display sans paired with its sibling. My
+      suitemates looked at it and said it looked machine-made, and they were
+      right. The palette turned out to be only the third tell. The louder ones
+      were a small uppercase label above every section, eight of them across
+      four screens; headlines ending in a full stop; everything sitting in the
+      same rounded box; and spacing that was identical everywhere, so nothing
+      read as deliberate. I threw the deck's look out and rebuilt it to read
+      like a publication: a serif for everything you actually read, navy
+      instead of yellow, hairline rules instead of boxes, and exactly one
+      uppercase element left in the whole app.</p>
+    <div class="pair">
+      <figure>
+        <img src="images/design-v1.jpg" width="375" height="812" loading="lazy"
+             alt="The first version of the feed on a phone: a cream page, papers inside rounded bordered cards, and a small uppercase letterspaced date label above the list.">
+        <figcaption>v1 — the deck's look.</figcaption>
+      </figure>
+      <figure>
+        <img src="images/design-v2.jpg" width="375" height="812" loading="lazy"
+             alt="The same feed after the restyle: a near-white page, a navy serif nameplate, and papers as plain rows divided by hairline rules with no cards or borders.">
+        <figcaption>v2 — same width, same content.</figcaption>
+      </figure>
+    </div>
+
+    <h3>The design review, and a feature I didn't think of</h3>
+    <p>Four classmates read a brief, tried the live app on their own devices
+      without my help, and filled in worksheets while I took notes. All four
+      got through the main task and two wrote that nothing tripped them up. The
+      two who did get stuck got stuck in the same place, and it was the one
+      screen I hadn't designed phone-first.</p>
+
+    <blockquote>
+      <p>The AI UI on the phone is clunky and hard to find.</p>
+      <cite>— Nathan, reviewer worksheet, 18 November 2026</cite>
+    </blockquote>
+
+    <p>Fila described the same scrolling problem independently, without having
+      seen his sheet. But the thing that changed the project was Prof. Tsai's
+      suggestion in the same session: let a reader write their own spec for
+      what they want, and drive the feed from that. It replaced the hardcoded
+      two-category picker entirely, and it is the first feature in this project
+      I didn't think of myself.</p>
+
+    <figure>
+      <img src="images/review-worksheet.jpg" width="1100" height="825" loading="lazy"
+           alt="A photograph of Nathan's handwritten reviewer worksheet from the design review, with boxes ticked for 'label unclear' and 'hard to read or navigate' and written comments about the phone interface.">
+      <figcaption>Nathan's worksheet — the complaint that sent me back to the
+        phone layout.</figcaption>
+    </figure>
+    <figure>
+      <img src="images/review-notes.jpg" width="1100" height="825" loading="lazy"
+           alt="A photograph of a handwritten page of notes taken during the class design review, listing requests including search and filtering, more than three papers, an easier-to-reach chatbot on mobile, and reading affordances on the PDF.">
+      <figcaption>My own notes from the discussion. Search, filtering, more
+        than three papers, and a chat you can actually reach on a phone.</figcaption>
+    </figure>
+
+    <p>Some of that is built and some is not, and I'd rather say which. Search,
+      the feed's lists, the readable profile and the split reading view all
+      shipped; the phone chat Nathan and Fila hit is still outstanding. After a
+      1-on-1 with Prof. Tsai on 30 November I stopped adding polish, because
+      what's limiting this app is which papers arrive, not how they're
+      presented.</p>
+
+    <p>What runs today picks from a quota of fifteen papers per category, which
+      exists only because the candidate pool has to fit inside one prompt. It
+      means papers get cut before anything reads what they're about, and it
+      carves the feed up by category when what a reader said they follow should
+      be deciding. The spec now says that quota is gone, that how many papers a
+      day and how far back to reach are the reader's to set, and that a
+      reader's own words should go to the picking without a machine's
+      paraphrase in between. Scoring the whole pool by meaning rather than by
+      matching words needs a local embedding model, because the pool runs to a
+      few thousand papers and the gateway key is restricted to chat models.
+      That's designed and written down and not yet built — so everything above
+      is the app as it stands tonight, not as it's specced.</p>
+  </section>
+
+  <!-- 6. how it's built ------------------------------------------------------>
+  <section class="railed">
+    <h2>How it's built</h2>
+    <p>Plain HTML, CSS and JavaScript over a Python API. No framework and no
+      build step anywhere in it, on purpose — I wanted to be able to explain
+      every line without help.</p>
+    <dl class="spec">
+      <div><dt>Backend</dt><dd>FastAPI and SQLModel, about 3,500 lines of Python</dd></div>
+      <div><dt>Frontend</dt><dd>Hand-written HTML, CSS and JavaScript — no framework, no build</dd></div>
+      <div><dt>Database</dt><dd>Postgres in production, SQLite on my laptop</dd></div>
+      <div><dt>Papers</dt><dd>The arXiv listing API, throttled to one request every 10 seconds</dd></div>
+      <div><dt>Full text</dt><dd>Each PDF fetched once and its text stored with pypdf, page marks included so an answer can cite a page</dd></div>
+      <div><dt>Model</dt><dd>Claude Haiku 4.5 through a LiteLLM gateway, with every call's token usage logged to a table</dd></div>
+      <div><dt>Hosting</dt><dd>Docker on Railway</dd></div>
+      <div><dt>Tests</dt><dd>377 passing under pytest, mocking arXiv and the model so no test needs the network or a key</dd></div>
+    </dl>
+
+    <h3>The constraint that shaped the most code</h3>
+    <p>arXiv documents one request every three seconds, and three turned out to
+      be their floor rather than a safe number: eighteen listings three seconds
+      apart got two through and a 429 for the rest, with a cooldown that
+      outlasted twenty minutes. So the throttle is ten seconds, the listing
+      limit is forty, and the shelf fills over several daily runs instead of
+      one. The other half of that lesson was an error message — the code
+      reported every rate limit as "could not reach arXiv", which sent a whole
+      debugging session at the network instead of at the fact that we were
+      asking too fast. arXiv had answered. What it said was slow down.</p>
+
+    <h3>What costs money, and when</h3>
+    <p>The model is only ever called when somebody does something — opens a
+      paper, asks a question, saves their interests. Never during a page load,
+      and never in a loop over a feed. The daily job shelves listings cheaply,
+      picks for each reader, and only then downloads the PDFs of the papers
+      that were actually picked, so cost grows per reader rather than per
+      category. Every summary is saved, so a paper is summarized once.</p>
+  </section>
+
+  <!-- 7. about me ------------------------------------------------------------>
+  <section class="railed">
+    <h2>About me</h2>
+    <p>[ASK ME] I haven't written this section, because everything in it would
+      be invention. What I need from you:</p>
+    <ul class="plain">
+      <li>How you want your name to appear, and your year and major</li>
+      <li>One or two sentences on why this project, or what you want to build next</li>
+      <li>Which links to show — GitHub, email, LinkedIn, anything else</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <p>Frontier Research, Daily — a final project for E190BO, autumn 2026.
+    Papers come from <a href="https://arxiv.org">arXiv</a>; summaries and
+    answers are machine-written and marked as such wherever they appear.</p>
+</footer>
+
+</body>
+</html>
