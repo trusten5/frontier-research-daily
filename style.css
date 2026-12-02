@@ -155,6 +155,10 @@ figure img {
   border: 1px solid var(--rule-firm);
 }
 
+/* the two review photographs are portrait, 1100x1466. At the full 1000px they
+   stand over 1300px tall and swallow the section, so they get their own cap. */
+.photo { max-width: 760px; }
+
 figcaption {
   margin-top: 8px;
   font-family: var(--sans);
@@ -163,15 +167,28 @@ figcaption {
   color: var(--ink-2);
 }
 
-/* the v1/v2 pair, which only means anything side by side */
+/* the v1/v2 pair, which only means anything side by side. Both shots are
+   375px wide on purpose, so the pair is capped at twice that plus the gap --
+   stretched any wider they are upscaled, and a blurry screenshot of a design
+   argument undercuts the argument. */
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
   margin: 24px 0 0;
+  max-width: 764px;
 }
 
 .pair figure { margin: 0; }
+
+/* Both shots are cropped to the same height, and this pins it: if one source
+   is ever taller the pair still lines up, and the two captions stay level
+   with each other instead of one hanging below the other. */
+.pair img {
+  aspect-ratio: 375 / 678;
+  object-fit: cover;
+  object-position: top;
+}
 
 /* --- lists -------------------------------------------------------------- */
 
@@ -182,6 +199,23 @@ figcaption {
 }
 
 .plain li { margin-bottom: 8px; }
+
+/* the three links under About me: a row of words, like the app's nav strip */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 16px;
+}
+
+.links a {
+  display: inline-block;
+  padding: 10px 0;   /* 44px of height to tap, without a box around it */
+}
 
 /* how it's built: a ruled table of rows, not a grid of boxes */
 .spec {
